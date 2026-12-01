@@ -1,0 +1,141 @@
+name: Proteus CI
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+
+jobs:
+  build-and-scrubber:
+    name: Build, GadgetScrubber, & CET Check
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build & eBPF dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build pkg-config \
+            clang-18 llvm-18-dev \
+            libbpf-dev libelf-dev zlib1g-dev \
+            binutils python3
+          sudo apt-get install -y --no-install-recommends "linux-tools-$(uname -r)" \
+            || sudo apt-get install -y --no-install-recommends linux-tools-common linux-tools-generic
+
+      - name: Run pre-flight environment diagnostics (non-fatal on virtualized runners)
+        run: bash scripts/verify_environment.sh || true
+
+      - name: Configure and build full stack (Compiler + Runtime + BPF)
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DPROTEUS_BUILD_COMPILER=ON \
+            -DPROTEUS_BUILD_BPF=ON
+          cmake --build build
+
+      - name: Verify WRPKRU+LFENCE, zero XRSTOR, and Intel CET properties
+        run: |
+          set -euo pipefail
+          BINS=(
+            build/tests/test_phase1_pkru
+            build/tests/test_phase2_morph
+            build/tests/test_phase3_rotation
+            build/tests/test_phase4_cow
+            build/tests/test_phase5_taint
+            build/tests/test_phase6_mirage
+            build/tests/test_phase7_convergence
+            build/tests/proteus_zero_crash_srv
+            build/src/tools/proteus_replay
+            build/src/daemon/proteus_daemon
+          )
+          for bin in "${BINS[@]}"; do
+            ./build/src/tools/gadget_scrubber --verify --json "$bin"
+            readelf -n "$bin" | grep -E "IBT|SHSTK"
+          done
+
+  asan-ubsan-compiler-tests:
+    name: Clang 18 ASan + UBSan + LSan
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Clang 18 & LLVM 18 toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build clang-18 llvm-18-dev binutils
+
+      - name: Configure and build with ASan + UBSan + LSan
+        run: |
+          cmake -B build-asan -G Ninja \
+            -DCMAKE_C_COMPILER=clang-18 \
+            -DCMAKE_CXX_COMPILER=clang++-18 \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DCMAKE_C_FLAGS="-O1 -g -fsanitize=address,undefined -fno-sanitize=function -fno-omit-frame-pointer" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined" \
+            -DPROTEUS_BUILD_COMPILER=ON \
+            -DPROTEUS_BUILD_BPF=OFF
+          cmake --build build-asan
+
+      - name: Verify ASan-instrumented binaries and run PKU-gated CTest
+        env:
+          ASAN_OPTIONS: allow_user_segv_handler=1:detect_leaks=1
+          UBSAN_OPTIONS: print_stacktrace=1
+        run: |
+          ./build-asan/src/tools/gadget_scrubber --verify --json ./build-asan/tests/test_phase2_morph
+          if grep -qw "ospke" /proc/cpuinfo; then
+            ctest --test-dir build-asan -R "^phase(2_morph|5_taint)$" --output-on-failure
+          else
+            echo "Notice: /proc/cpuinfo lacks ospke on this virtualized runner; skipping WRPKRU/PKU CTest execution."
+          fi
+
+  docs-and-hygiene:
+    name: Docs Links & Repo Hygiene
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for empty 0-byte files and broken markdown links
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          empty = [
+              str(p) for p in pathlib.Path(".").rglob("*")
+              if p.is_file() and ".git" not in p.parts and p.stat().st_size == 0
+          ]
+          if empty:
+              print("ERROR: empty 0-byte files found:", empty)
+              sys.exit(1)
+
+          docs = [
+              "README.md",
+              "docs/ARCHITECTURE.md",
+              "docs/THREAT_MODEL.md",
+              "docs/ARTIFACT_EVALUATION.md",
+          ]
+          broken = []
+          total = 0
+          for d in docs:
+              p = pathlib.Path(d)
+              links = [l for l in re.findall(r"\]\(([^)#]+)\)", p.read_text()) if not l.startswith("http")]
+              for l in links:
+                  total += 1
+                  if not (p.parent / l).resolve().exists():
+                      broken.append(f"{d} -> {l}")
+          if broken:
+              print("ERROR: broken markdown links:", broken)
+              sys.exit(1)
+
+          print(f"Hygiene OK: 0 empty files, {total} markdown links verified.")
+          EOF

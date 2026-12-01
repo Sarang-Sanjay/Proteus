@@ -1,0 +1,396 @@
+{
+  "timestamp": "2026-12-02T21:57:03+0530",
+  "build_dir": "/home/sarang/Proteus/build",
+  "all_passed": true,
+  "test_suites": [
+    {
+      "suite": "phase1_pkru",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase1_pkru",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 5.05,
+      "summary": "[PROTEUS][tid=81][PKRU=0x0000000c][v=0][nonce=0x0000000000000000][gq=0] ALL 7 PHASE 1 TESTS PASSED",
+      "pass_lines": [
+        "[PROTEUS][tid=81][PKRU=0x0000000c][v=0][nonce=0x0000000000000000][gq=0] ALL 7 PHASE 1 TESTS PASSED"
+      ],
+      "telemetry": []
+    },
+    {
+      "suite": "phase2_morph",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase2_morph",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 1.33,
+      "summary": "ALL 6 PHASE 2 TESTS PASSED",
+      "pass_lines": [
+        "ALL 6 PHASE 2 TESTS PASSED"
+      ],
+      "telemetry": []
+    },
+    {
+      "suite": "phase3_rotation",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase3_rotation",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 46.03,
+      "summary": "[PASS] ALL 7 PHASE 3 TESTS PASSED",
+      "pass_lines": [
+        "[PASS] ALL 7 PHASE 3 TESTS PASSED"
+      ],
+      "telemetry": [
+        {
+          "dispatch_ns": {
+            "p50": 76,
+            "p95": 78,
+            "p99": 82
+          },
+          "rotate_ns": {
+            "p50": 142,
+            "p95": 145,
+            "p99": 196
+          },
+          "verw_ns": {
+            "p50": 2035,
+            "p95": 2042,
+            "p99": 2186
+          },
+          "throughput_cps": {
+            "20ms": 53826876,
+            "5ms": 58919881,
+            "100us": 58851016
+          }
+        }
+      ]
+    },
+    {
+      "suite": "phase4_cow",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase4_cow",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 37.02,
+      "summary": "[PASS] ALL 8 PHASE 4 TESTS PASSED",
+      "pass_lines": [
+        "[PASS] ALL 8 PHASE 4 TESTS PASSED"
+      ],
+      "telemetry": [
+        {
+          "fork_ns": {
+            "mean": 4130.9,
+            "stddev": 1201.1,
+            "p50": 3691,
+            "p95": 5666,
+            "p99": 7821
+          },
+          "cow_write_ns": {
+            "mean": 2938.1,
+            "stddev": 665.5,
+            "p50": 2586,
+            "p95": 4126,
+            "p99": 4486
+          },
+          "cow_trap_ns": {
+            "mean": 19622.0,
+            "stddev": 4496.7,
+            "p50": 18167,
+            "p95": 32940,
+            "p99": 35263
+          },
+          "commit_ns": {
+            "mean": 3230.6,
+            "stddev": 956.3,
+            "p50": 2862,
+            "p95": 5645,
+            "p99": 6751
+          },
+          "evaporate_ns": {
+            "mean": 4791.6,
+            "stddev": 1671.5,
+            "p50": 4061,
+            "p95": 7137,
+            "p99": 15903
+          },
+          "vpkey_activate_ns": {
+            "mean": 3952.8,
+            "stddev": 1384.0,
+            "p50": 3749,
+            "p95": 4634,
+            "p99": 15018
+          },
+          "os_fork_ns": {
+            "mean": 542991.5,
+            "stddev": 157795.0,
+            "p50": 541691,
+            "p95": 812037,
+            "p99": 833328
+          },
+          "working_set_pages": 256,
+          "lazy_promoted_pages": 2,
+          "memory_saved_pct": 99.22
+        }
+      ]
+    },
+    {
+      "suite": "phase5_taint",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase5_taint",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 1053.2,
+      "summary": "[PASS] ALL 9 PHASE 5 TESTS PASSED",
+      "pass_lines": [
+        "[PASS] ALL 9 PHASE 5 TESTS PASSED"
+      ],
+      "telemetry": [
+        {
+          "taint_mark_ns": {
+            "p50": 117.0,
+            "p95": 628.0,
+            "p99": 1087.0,
+            "mean": 328.4,
+            "stddev": 1700.4
+          },
+          "pdg_memcpy_4k_ns": {
+            "p50": 3441.0,
+            "p95": 12581.0,
+            "p99": 13203.0,
+            "mean": 5881.5,
+            "stddev": 3545.0
+          },
+          "bytewise_copy_4k_ns": {
+            "p50": 387744.0,
+            "p95": 1107102.0,
+            "p99": 1150266.0
+          },
+          "pdg_speedup_x": 112.68,
+          "sanitize_gate_ns": {
+            "p50": 2982.0,
+            "p95": 11422.0,
+            "p99": 14184.0
+          },
+          "siphash_mac_ns": {
+            "p50": 110.0,
+            "p95": 1062.0,
+            "p99": 1387.0
+          },
+          "sink_check_ns": {
+            "p50": 179.0,
+            "p95": 999.0,
+            "p99": 1161.0
+          },
+          "native_mb_s": 104273.72,
+          "instrumented_mb_s": 84.4,
+          "overhead_pct": 123450.55
+        }
+      ]
+    },
+    {
+      "suite": "phase6_mirage",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase6_mirage",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 47.74,
+      "summary": "[PASS] ALL 8 PHASE 6 TESTS PASSED",
+      "pass_lines": [
+        "[PASS] ALL 8 PHASE 6 TESTS PASSED"
+      ],
+      "telemetry": [
+        {
+          "ghost_ring_emit_ns": {
+            "p50": 141.0,
+            "p95": 494.0,
+            "p99": 622.0,
+            "mean": 202.8,
+            "stddev": 138.2
+          },
+          "pmu_sample_ns": {
+            "p50": 688.0,
+            "p95": 1503.0,
+            "p99": 1862.0,
+            "mean": 829.7
+          },
+          "adaptive_collapse_ns": {
+            "p50": 57.0,
+            "p95": 95.0,
+            "p99": 238.0
+          },
+          "canonical_open_close_ns": {
+            "p50": 18056.0,
+            "p95": 43497.0
+          },
+          "bpf_attached": false
+        }
+      ]
+    },
+    {
+      "suite": "phase7_convergence",
+      "binary": "/home/sarang/Proteus/build/tests/test_phase7_convergence",
+      "passed": true,
+      "returncode": 0,
+      "elapsed_ms": 88.3,
+      "summary": "[PASS] ALL 11 PHASE 7 TESTS PASSED",
+      "pass_lines": [
+        "[PASS] ALL 11 PHASE 7 TESTS PASSED"
+      ],
+      "telemetry": [
+        {
+          "convergence_clean_ns": {
+            "p50": 4601.0,
+            "p95": 6030.0,
+            "p99": 13820.0,
+            "mean": 4810.7,
+            "stddev": 1053.2
+          },
+          "iouring_batch_ns": {
+            "p50": 7631.0,
+            "p95": 17188.0,
+            "p99": 34960.0,
+            "mean": 8585.4
+          },
+          "quarantine_evaporate_ns": {
+            "p50": 26444.0,
+            "p95": 35863.0,
+            "p99": 145327.0
+          },
+          "capsule_verify_ns": {
+            "p50": 9806.0,
+            "p95": 11257.0
+          },
+          "iouring_fallback": true
+        }
+      ]
+    }
+  ],
+  "zero_crash_srv": {
+    "passed": true,
+    "returncode": 0,
+    "requests": 1000,
+    "committed": 750,
+    "quarantined": 250,
+    "downtime_ms": 0,
+    "elapsed_ms": 84.81
+  },
+  "gadget_scrubber": {
+    "passed": true,
+    "checked_count": 10,
+    "total_wrpkru": 598,
+    "total_unfenced": 0,
+    "total_unauthorized": 0,
+    "total_xrstor": 0,
+    "targets": [
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase1_pkru",
+        "wrpkru_total": 29,
+        "wrpkru_authorized": 29,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase2_morph",
+        "wrpkru_total": 0,
+        "wrpkru_authorized": 0,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase3_rotation",
+        "wrpkru_total": 8,
+        "wrpkru_authorized": 8,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase4_cow",
+        "wrpkru_total": 42,
+        "wrpkru_authorized": 42,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase5_taint",
+        "wrpkru_total": 89,
+        "wrpkru_authorized": 89,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase6_mirage",
+        "wrpkru_total": 90,
+        "wrpkru_authorized": 90,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/test_phase7_convergence",
+        "wrpkru_total": 94,
+        "wrpkru_authorized": 94,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/tests/proteus_zero_crash_srv",
+        "wrpkru_total": 92,
+        "wrpkru_authorized": 92,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/src/tools/proteus_replay",
+        "wrpkru_total": 90,
+        "wrpkru_authorized": 90,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      },
+      {
+        "target": "/home/sarang/Proteus/build/src/daemon/proteus_daemon",
+        "wrpkru_total": 64,
+        "wrpkru_authorized": 64,
+        "wrpkru_unfenced": 0,
+        "wrpkru_unauthorized": 0,
+        "xrstor_total": 0,
+        "scrubbed": 0,
+        "pass": true
+      }
+    ]
+  },
+  "forensic_replay": {
+    "timeline_id": 4,
+    "kernel_nonce": "0x5c274cc546f80495",
+    "active_variant_id": 0,
+    "gate_verdict": "QUARANTINED_TAINT",
+    "dirty_page_count": 0,
+    "provenance_count": 3,
+    "event_count": 0,
+    "mac_status": "CTX_KEY_REQUIRED",
+    "replayed": true,
+    "replay_verdict": "QUARANTINED_TAINT",
+    "deterministic": true,
+    "passed": true,
+    "elapsed_ms": 2.74
+  }
+}

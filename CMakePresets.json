@@ -1,0 +1,48 @@
+{
+    "version": 3,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 22,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "default",
+            "displayName": "Default Hardened (RelWithDebInfo + Ninja)",
+            "description": "Hardened RelWithDebInfo build with Ninja and _FORTIFY_SOURCE=2",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+                "PROTEUS_TRACE_ENABLED": "ON",
+                "PROTEUS_BUILD_COMPILER": "ON",
+                "PROTEUS_BUILD_BPF": "ON"
+            }
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug (GDB -O0 -g3 + Ninja)",
+            "description": "GDB-friendly -O0 -g3 debug build with Ninja",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-debug",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_C_FLAGS_DEBUG": "-O0 -g3",
+                "CMAKE_CXX_FLAGS_DEBUG": "-O0 -g3",
+                "PROTEUS_TRACE_ENABLED": "ON",
+                "PROTEUS_BUILD_COMPILER": "ON",
+                "PROTEUS_BUILD_BPF": "ON"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "default",
+            "configurePreset": "default"
+        },
+        {
+            "name": "debug",
+            "configurePreset": "debug"
+        }
+    ]
+}

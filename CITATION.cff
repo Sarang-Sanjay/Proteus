@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Proteus in academic research or software, please cite it using this metadata."
+title: "Proteus: Hardware-Enforced Self-Mutating Multiverse Execution Engine for x86_64 Linux"
+version: "1.0.0"
+date-released: 2026-12-02
+license: Apache-2.0
+repository-code: "https://github.com/Sarang-Sanjay/Proteus"
+authors:
+  - family-names: Sanjay
+    given-names: Sarang
+    email: sarangsanjay0506@gmail.com
+keywords:
+  - x86_64
+  - intel-mpk
+  - intel-cet
+  - ebpf-lsm
+  - io-uring
+  - dynamic-taint-analysis
+  - moving-target-defense
+  - zero-crash-server
